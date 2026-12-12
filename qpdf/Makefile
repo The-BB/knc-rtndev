@@ -39,7 +39,7 @@ endef
 
 CMAKE_BINARY_SUBDIR:=openwrt-build
 
-TARGET_LDFLAGS += -latomic
+TARGET_LDFLAGS += -Wl,--as-needed
 
 CMAKE_OPTIONS += \
 	-DUSE_IMPLICIT_CRYPTO=0 \
