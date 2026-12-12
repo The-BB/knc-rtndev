@@ -2,8 +2,6 @@
 #
 # Copyright (C) 2011-2026 Entware
 
-# popper 21.08.0 dependency, no need to be updated
-
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=lcms
