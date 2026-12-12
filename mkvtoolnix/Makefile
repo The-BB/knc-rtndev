@@ -1,19 +1,18 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
 # Copyright (C) 2011-2026 Entware
-#
-# This is the last version without qtcore dependency (58.0.0)
+
+# 81.0 is the last release compatible with Qt 5.
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mkvtoolnix
-PKG_VERSION:=77.0
-# boost bumped
-PKG_RELEASE:=5
+PKG_VERSION:=81.0
+PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
 PKG_SOURCE_URL:=https://mkvtoolnix.download/sources
-PKG_HASH:=5f0cb2b7afe39226d0d41bd7ba098db669981da8c4b455862faffae04ca8e57a
+PKG_HASH:=422f2bec88d5d93547df0c3e1399272a6dc4c23050b45d34343bbdd6d55e5ad6
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-2.0-only
@@ -42,30 +41,26 @@ CONFIGURE_ARGS += \
 	--disable-static \
 	--disable-gui \
 	--disable-qt6 \
-	--enable-qt5 \
+	--disable-precompiled-headers \
+	--without-dvdread \
 	--with-boost=$(STAGING_DIR)/opt \
-	--with-qmake=$(TOOLCHAIN_DIR)/bin/qmake \
-	--without-qt-pkg-config \
-	--without-qmake6
+	--with-qmake=$(TOOLCHAIN_DIR)/bin/qmake
 
-CONFIGURE_VARS += \
-	QT_CFLAGS="-DQT_CORE_LIB -I$(STAGING_DIR)/opt/include/Qt5/QtCore -I$(STAGING_DIR)/opt/include/Qt5" \
-	am_cv_qt5_compilation=1
+CONFIGURE_VARS += ac_cv_fmt=no
 
-TARGET_CFLAGS += -Wno-logical-op
+ifeq ($(CONFIG_BUILD_NLS),y)
+CONFIGURE_VARS += LIBINTL_LIBS="-lintl"
+endif
 
-TARGET_LDFLAGS += \
-	-lstdc++ \
-	-lintl \
-	-lQt5Core
+MKVTOOLS:=mkvextract mkvinfo mkvmerge mkvpropedit
 
 define Build/Compile
-	( cd $(PKG_BUILD_DIR); rake; )
+	cd $(PKG_BUILD_DIR) && rake $(addprefix src/,$(MKVTOOLS))
 endef
 
 define Package/mkvtoolnix/install
 	$(INSTALL_DIR) $(1)/opt/bin
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/src/mkv{extract,info,merge,propedit} \
+	$(INSTALL_BIN) $(addprefix $(PKG_BUILD_DIR)/src/,$(MKVTOOLS)) \
 		$(1)/opt/bin
 endef
 
