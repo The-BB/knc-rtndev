@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2025 Entware
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=par2cmdline
-PKG_VERSION:=1.0.0
+PKG_VERSION:=1.4.0
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=v$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/Parchive/par2cmdline
-PKG_MIRROR_HASH:=a4645eb682e4ea421d4d08f7313c26cd4b54a586bf59af73cc775a620171403d
+PKG_MIRROR_HASH:=97f8d16707b7216ae7d1cb9b04ef84aff9da0aa7a37e9124e106622406278990
 
 PKG_LICENSE:=GPL-2.0-or-later
 PKG_LICENSE_FILES:=COPYING
