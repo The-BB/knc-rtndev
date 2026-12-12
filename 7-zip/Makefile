@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2022-2025 Entware
+# Copyright (C) 2022-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=7-zip
-PKG_VERSION:=25.01
+PKG_VERSION:=26.04
 PKG_RELEASE:=1
 
 PKG_SOURCE:=7z$(subst .,,$(PKG_VERSION))-src.tar.xz
 PKG_SOURCE_URL:=https://www.7-zip.org/a
-PKG_HASH:=ed087f83ee789c1ea5f39c464c55a5c9d4008deb0efe900814f2df262b82c36e
+PKG_HASH:=9691944c0fe0d01bb49373a704fb983fd33bc98b1738695179dfbf99ac1734f6
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=LGPL-2.0-only
