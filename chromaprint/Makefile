@@ -5,13 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=chromaprint
-PKG_VERSION:=1.6.0
+PKG_VERSION:=1.6.2
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=v$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/acoustid/chromaprint
-PKG_MIRROR_HASH:=9609cd52a01dd281f57211c791bb336f1926d831c4ed83aade27d96b242c4899
+PKG_MIRROR_HASH:=a42d8f5169f32c459ddaa2b1c0782671a01cbd7723281dbbae95d9659aedb4be
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=LGPL-2.1-only MIT
