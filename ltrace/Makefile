@@ -1,20 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2024 Entware
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=ltrace
-PKG_REAL_VERSION:=0.7.91
+PKG_VERSION:=0.8.1
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_DATE:=2023-07-05
-PKG_SOURCE_VERSION:=8eabf684ba6b11ae7a1a843aca3c0657c6329d73
+PKG_SOURCE_VERSION:=$(PKG_VERSION)
 PKG_SOURCE_URL:=https://gitlab.com/cespedes/ltrace
-PKG_MIRROR_HASH:=b6fc807814fbf16be64c8f4df94df2b96ba0533db4443f8530d3daab03f4a9ca
-
-PKG_VERSION:=$(PKG_REAL_VERSION)_git$(subst -,,$(PKG_SOURCE_DATE))~$(call version_abbrev,$(PKG_SOURCE_VERSION))
+PKG_MIRROR_HASH:=7d33a19b282c1b92e741dbc171940b9503bd4bdfe4ab93a0357e9f6574354d58
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-2.0-or-later
