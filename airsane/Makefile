@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2025 Entware
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=airsane
-PKG_VERSION:=0.4.6
-PKG_RELEASE:=2
+PKG_VERSION:=0.4.15
+PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=v$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/SimulPiscator/AirSane
-PKG_MIRROR_HASH:=d8929e7467292efaf790c20a12fd5b9bdd446bb9329b8e5db1c39427d9c6daec
+PKG_MIRROR_HASH:=fcd7449537b71353da10d02fe51b78a1a3d157486f8b3c0e38535f673f31f780
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-3.0-only
@@ -34,10 +34,13 @@ define Package/airsane/description
 endef
 
 define Package/airsane/conffiles
+/opt/etc/airsane/access.conf
 /opt/etc/airsane/ignore.conf
 /opt/etc/airsane/options.conf
 /opt/etc/config/airsaned.conf
 endef
+
+TARGET_LDFLAGS += -Wl,--as-needed
 
 # undefined reference to symbol '__atomic_store_8@@LIBATOMIC_1.0'
 # error adding symbols: DSO missing from command line
