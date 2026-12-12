@@ -7,13 +7,13 @@ include $(TOPDIR)/rules.mk
 PECL_NAME:=ssh2
 PECL_LONGNAME:=Bindings for the libssh2 library
 
-PKG_VERSION:=1.4.1
+PKG_VERSION:=1.6.1
 PKG_RELEASE:=1
 
 PKG_NAME:=php8-pecl-$(PECL_NAME)
 PKG_SOURCE:=$(PECL_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://pecl.php.net/get/
-PKG_HASH:=7bca5b23f731db9d8ed0aea5db9bb15da8ff133b0fbba96102b82e95da4d8764
+PKG_HASH:=2212d8266df54654b282ca681ee9b82f312a776e801b667b288d80f3541741ed
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/pecl-php8/$(PECL_NAME)-$(PKG_VERSION)
 
