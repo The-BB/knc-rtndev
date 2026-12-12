@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2025 Entware
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=pureftpd
-PKG_VERSION:=1.0.52
+PKG_VERSION:=1.0.54
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/jedisct1/pure-ftpd
-PKG_MIRROR_HASH:=c77b7553c607bf615dbcde16c46bcb829f58da9f2adb068b9d1ab4834701821b
+PKG_MIRROR_HASH:=a9aa101e2efde8887485920f6b57d75170ac974794046147619e542bf6c11333
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=ISC
