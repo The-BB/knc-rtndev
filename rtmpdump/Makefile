@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2024 Entware
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
@@ -11,7 +11,7 @@ PKG_RELEASE:=1
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_DATE:=2025-11-14
 PKG_SOURCE_VERSION:=138fdb258d9fc26f1843fd1b891180416c9dc575
-PKG_SOURCE_URL:=https://git.ffmpeg.org/rtmpdump
+PKG_SOURCE_URL:=git://git.ffmpeg.org/rtmpdump
 PKG_MIRROR_HASH:=0bd10db5848e6863f02168aa20cfd842c5af3cee127791506aff5ecfa2039da7
 
 PKG_VERSION:=$(PKG_REAL_VERSION)_git$(subst -,,$(PKG_SOURCE_DATE))~$(call version_abbrev,$(PKG_SOURCE_VERSION))
