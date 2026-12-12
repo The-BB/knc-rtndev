@@ -9,8 +9,7 @@ Subject: [PATCH] Added WAVE_FORMAT_EXTENSIBLE with value 0xfffe and supressed
 
 --- a/include/wave.h
 +++ b/include/wave.h
-@@ -58,8 +58,9 @@
- #define WAVE_FORMAT_MPEG                (0x0050)
+@@ -59,6 +59,7 @@
  #define WAVE_FORMAT_MPEGLAYER3          (0x0055)
  #define WAVE_FORMAT_G726_ADPCM          (0x0064)
  #define WAVE_FORMAT_G722_ADPCM          (0x0065)
@@ -18,11 +17,9 @@ Subject: [PATCH] Added WAVE_FORMAT_EXTENSIBLE with value 0xfffe and supressed
  
  #define CD_BLOCK_SIZE                   (2352)
  #define CD_BLOCKS_PER_SEC               (75)
- #define CD_BLOCK_ALIGN                  (4)
 --- a/src/core_wave.c
 +++ b/src/core_wave.c
-@@ -166,8 +166,9 @@
-     return FALSE;
+@@ -167,6 +167,7 @@ bool verify_wav_header_internal(wave_inf
    }
  
    switch (info->wave_format) {
@@ -30,9 +27,7 @@ Subject: [PATCH] Added WAVE_FORMAT_EXTENSIBLE with value 0xfffe and supressed
      case WAVE_FORMAT_PCM:
        break;
      default:
-       st_warning("unsupported format 0x%04x (%s) while processing file: [%s]",
-@@ -510,9 +511,11 @@
-       return "MPEG Layer 3";
+@@ -511,7 +512,9 @@ char *format_to_str(wshort format)
      case WAVE_FORMAT_G726_ADPCM:
        return "G.726 ADPCM";
      case WAVE_FORMAT_G722_ADPCM:
@@ -43,4 +38,3 @@ Subject: [PATCH] Added WAVE_FORMAT_EXTENSIBLE with value 0xfffe and supressed
    }
    return "Unknown";
  }
- 
