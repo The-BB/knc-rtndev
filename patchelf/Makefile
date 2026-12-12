@@ -1,20 +1,21 @@
+# SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2018-2023 Entware
-#
-# This is free software, licensed under the GNU General Public License v2.
-# See /LICENSE for more information.
-#
+# Copyright (C) 2018-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=patchelf
-PKG_VERSION:=0.18.0
+PKG_VERSION:=0.19.2
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=99c24238981b7b1084313aca8f5c493bb46f302c
+PKG_SOURCE_VERSION:=$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/NixOS/patchelf
-PKG_MIRROR_HASH:=6d71ffe1ad53942557de2a05cb4d1931124cef5b6bedba5fcffd691dafe7f758
+PKG_MIRROR_HASH:=641aca41b9589c12000ec87e734e436512686ae41d4771b276ebf33263c374ee
+
+PKG_MAINTAINER:=Entware team, https://entware.net
+PKG_LICENSE:=GPL-3.0-only
+PKG_LICENSE_FILES:=COPYING
 
 PKG_FIXUP:=autoreconf
 PKG_INSTALL:=1
@@ -22,12 +23,11 @@ PKG_INSTALL:=1
 include $(INCLUDE_DIR)/package.mk
 
 define Package/patchelf
-	SECTION:=devel
-	CATEGORY:=Development
-	TITLE:=patchelf
-	URL:=https://nixos.org/patchelf.html
-	MAINTAINER:=Entware team, https://entware.net
-	DEPENDS:=+libstdcpp
+  SECTION:=devel
+  CATEGORY:=Development
+  TITLE:=patchelf
+  URL:=https://nixos.org/patchelf.html
+  DEPENDS:=+libstdcpp
 endef
 
 define Package/patchelf/description
