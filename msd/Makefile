@@ -2,8 +2,6 @@
 #
 # Copyright (C) 2017-2025 Entware
 
-# The newer version reuires SYS_pidfd_open syscall
-
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=msd
