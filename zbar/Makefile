@@ -1,30 +1,33 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2020-2024 Entware
+# Copyright (C) 2020-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=zbar
-PKG_VERSION:=0.23.93
+PKG_VERSION:=0.23.95
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=bb05ec54eec57f8397cb13fb9161372a281a1219
+PKG_SOURCE_VERSION:=$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/mchehab/zbar
-PKG_MIRROR_HASH:=cb2b66f11aa8531a9fd71c04585d90c7e8fb1470dd2bb7c50ec421bd4f7eec49
+PKG_MIRROR_HASH:=21deecef797b20bbdf41da70df23775ca311d61f415cfe692281fce3b646a192
 
-PKG_FIXUP:=autoreconf
+PKG_MAINTAINER:=Entware team, https://entware.net
+PKG_LICENSE:=LGPL-2.1-or-later
+PKG_LICENSE_FILES:=COPYING LICENSE.md
+
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/meson.mk
 
 define Package/zbar
-	SECTION:=utils
-	CATEGORY:=Utilities
-	DEPENDS:=+graphicsmagick
-	TITLE:=bar code scanning and decoding
-	URL:=https://github.com/mchehab/zbar
-	MAINTAINER:=Entware team, https://entware.net
+  SECTION:=utils
+  CATEGORY:=Utilities
+  TITLE:=bar code scanning and decoding
+  URL:=https://github.com/mchehab/zbar
+  DEPENDS:=+graphicsmagick
 endef
 
 define Package/zbar/description
@@ -34,17 +37,21 @@ define Package/zbar/description
  Codabar, Interleaved 2 of 5, QR Code and SQ Code.
 endef
 
-CONFIGURE_ARGS += \
-	--disable-doc \
-	--disable-video \
-	--with-graphicsmagick \
-	--without-gtk \
-	--without-imagemagick \
-	--without-java \
-	--without-python \
-	--without-qt \
-	--without-qt5 \
-	--without-dbus
+MESON_ARGS += \
+	-Dbuild_tests=false \
+	-Ddbus=disabled \
+	-Ddoc=false \
+	-Dgir=false \
+	-Dgraphicsmagick=enabled \
+	-Dgtk=no \
+	-Dimagemagick=auto \
+	-Djava=disabled \
+	-Dlibrary_type=shared \
+	-Dnls=disabled \
+	-Dpython=no \
+	-Dqt=false \
+	-Dvideo=false \
+	-Dx11=disabled
 
 define Package/zbar/install
 	$(INSTALL_DIR) $(1)/opt/bin
