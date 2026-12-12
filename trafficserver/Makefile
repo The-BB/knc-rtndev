@@ -10,10 +10,9 @@ PKG_NAME:=trafficserver
 PKG_VERSION:=9.2.10
 PKG_RELEASE:=1
 
-PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=$(PKG_VERSION)
-PKG_SOURCE_URL:=https://github.com/apache/trafficserver
-PKG_MIRROR_HASH:=2bea3cc6f35783c3d96bdd11306e15af64396cc954b7281931e21becf5628ef6
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
+PKG_SOURCE_URL:=https://codeload.github.com/apache/trafficserver/tar.gz/$(PKG_VERSION)?
+PKG_HASH:=3a04254afd0467f679f2a3fe32d91fc71dfb1db19a64e89d863c03de61174a53
 
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
@@ -98,10 +97,12 @@ endif
 CONFIGURE_VARS += \
 	ac_cv_lib_mysqlclient_mysql_info=no
 
+# CompileParseRules needs host flags and signed char for portable generated tables.
 define PreCompile
 	( cd $(PKG_BUILD_DIR)/src/tscore; \
 		HOST_CXX_FOR_BUILD="$(HOSTCXX)" \
 		CPPFLAGS_FOR_BUILD="$(HOST_CPPFLAGS)" \
+		CXXFLAGS_FOR_BUILD="$(HOST_CXXFLAGS) -std=c++17 -fsigned-char" \
 		$(MAKE) CompileParseRules; \
 	)
 endef
