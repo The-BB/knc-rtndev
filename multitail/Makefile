@@ -5,13 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=multitail
-PKG_VERSION:=7.1.5
-PKG_RELEASE:=2
+PKG_VERSION:=7.1.6
+PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/folkertvanheusden/multitail
-PKG_MIRROR_HASH:=c0820648d64c6785eba49d9f48bb410d387a2610222e7e2b6a61d1283e84515b
+PKG_MIRROR_HASH:=993446dd19c4c1cf424489652b3246c277141147b8877679e9517243538e6f4c
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=MIT
@@ -29,8 +29,8 @@ define Package/multitail
 endef
 
 define Package/multitail/description
- MultiTail allows you to monitor logfiles and command output in multiple
- windows in a terminal, colorize, filter and merge.
+ MultiTail allows you to monitor logfiles and command output in
+ multiple windows in a terminal, colorize, filter and merge.
 endef
 
 define Package/multitail/conffiles

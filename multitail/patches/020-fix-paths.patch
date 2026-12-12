@@ -1,6 +1,6 @@
 --- a/config.c
 +++ b/config.c
-@@ -1246,7 +1246,7 @@ void load_configfile_wrapper(char *confi
+@@ -1245,7 +1245,7 @@ void load_configfile_wrapper(char *confi
  {
  	/* load configurationfile (if any) */
  	if (load_global_config) {
@@ -9,7 +9,7 @@
  		int path_max = find_path_max();
  		char *path = mymalloc(path_max + 1);
  
-@@ -1257,7 +1257,7 @@ void load_configfile_wrapper(char *confi
+@@ -1256,7 +1256,7 @@ void load_configfile_wrapper(char *confi
  			if (!de)
  				break;
  
