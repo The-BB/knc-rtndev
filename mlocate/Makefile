@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2015-2024 Entware
+# Copyright (C) 2015-2026 Entware
 
 # Abandoned in 2012
 
@@ -8,7 +8,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mlocate
 PKG_VERSION:=0.26
-PKG_RELEASE:=1
+PKG_RELEASE:=3
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
 PKG_SOURCE_URL:=https://releases.pagure.org/mlocate
@@ -39,6 +39,14 @@ define Package/mlocate/install
 	$(INSTALL_DIR) $(1)/opt/bin
 	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/opt/bin/* $(1)/opt/bin
 	$(INSTALL_DIR) $(1)/opt/var/mlocate
+endef
+
+define Package/mlocate/postinst
+#!/bin/sh
+
+if command -v addgroup >/dev/null 2>&1; then
+	grep -q '^mlocate:' /opt/etc/group || addgroup mlocate
+fi
 endef
 
 $(eval $(call BuildPackage,mlocate))
