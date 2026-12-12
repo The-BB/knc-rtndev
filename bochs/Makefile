@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2025 Entware
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=bochs
-PKG_VERSION:=3.0
+PKG_VERSION:=3.1
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=REL_$(subst .,_,$(PKG_VERSION))_FINAL
 PKG_SOURCE_URL:=https://github.com/bochs-emu/Bochs
-PKG_MIRROR_HASH:=d14dda59324f7efcb43f22e5db275c64464f889d745c9fe1c384c8026efdb941
+PKG_MIRROR_HASH:=1d3d3993c226a292be8f3939a655d9d38da7123d66f92d3de251e60121372253
 
 PKG_LICENSE:=LGPL-2.1-or-later
 PKG_LICENSE_FILES:=LICENSE
