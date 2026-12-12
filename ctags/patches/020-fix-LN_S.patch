@@ -4,7 +4,7 @@ ln: failed to create symbolic link 'etags': File exists
 
 --- a/Makefile.am
 +++ b/Makefile.am
-@@ -272,7 +272,7 @@ optscript_SOURCES = $(OPTSCRIPT_SRCS)
+@@ -300,7 +300,7 @@ optscript_SOURCES = $(OPTSCRIPT_SRCS)
  if INSTALL_ETAGS
  install-exec-hook:
  	cd $(DESTDIR)$(bindir) && \
