@@ -6,12 +6,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=ffmpegthumbnailer
-PKG_VERSION:=2.3.0
+PKG_VERSION:=2.3.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/dirkvdb/ffmpegthumbnailer/tar.gz/v$(PKG_VERSION)?
-PKG_HASH:=ddf561e294385f07d0bd5a28d0aab9de79b8dbaed29b576f206d58f3df79b508
+PKG_HASH:=0691647dc054179c358794c643a0968f796d23c015d02283e6ce2cf4173d2e0a
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-2.0-only
