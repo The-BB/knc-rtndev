@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2025 Entware
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=iprange
-PKG_VERSION:=1.0.4
+PKG_VERSION:=2.1.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://codeload.github.com/firehol/iprange/tar.gz/refs/tags/v$(PKG_VERSION)?
-PKG_HASH:=17732630a014d233807a20a4abbd7cdf2a930c92fcc1b4e5ca2a55e9c0ea4973
+PKG_SOURCE_URL:=https://codeload.github.com/firehol/iprange/tar.gz/v$(PKG_VERSION)?
+PKG_HASH:=f584257a28facf080a2853d480fa341a230f5eb54237a00e1ac0499eb00b1e14
 
 PKG_LICENSE:=GPL-2.0-or-later
 PKG_LICENSE_FILES:=COPYING
