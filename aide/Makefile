@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2025 Entware
+# Copyright (C) 2025-2026 Entware
 
 # https://github.com/Entware/Entware/issues/1135
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=aide
-PKG_VERSION:=0.19.2
+PKG_VERSION:=0.19.4
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/aide/aide/tar.gz/refs/tags/v$(PKG_VERSION)?
-PKG_HASH:=0ed7d22881fe7474e9c650104c7689c468afd0a7fc97cd629b980fd5b5e9376b
+PKG_HASH:=a019dba676133f895029be98dc765480fc671a868d4b3654908ccb562e3cc7fc
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-2.0-or-later
