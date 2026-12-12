@@ -12,7 +12,7 @@
  #ifdef HAVE_XFS_XFS_H
   #include <xfs/xfs.h>
  #endif
-@@ -76,11 +76,6 @@
+@@ -81,11 +76,6 @@ preallocate_file_sparse( int fd, uint64_
      if( !length )
          success = true;
  
@@ -24,7 +24,7 @@
      if( !success ) /* fallback: the old-style seek-and-write */
          success = ( lseek( fd, length-1, SEEK_SET ) != -1 )
                 && ( write( fd, &zero, 1 ) != -1 )
-@@ -111,12 +106,6 @@
+@@ -116,12 +106,6 @@ preallocate_file_full( const char * file
      int fd = open( filename, flags, 0666 );
      if( fd >= 0 )
      {

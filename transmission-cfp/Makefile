@@ -83,7 +83,7 @@ define Download/web-client-cfp
   SOURCE_VERSION:=f104a68aa2a5b76914cdebaf7ded7ba09defd23b
   URL:=https://git.code.sf.net/p/transmission-daemon-cfp/code
   SUBDIR:=web-client-cfp
-  MIRROR_HASH:=85ecd202faedb36f8f0f18e81e2adc260993e4b6064ec1d156e85da64a083c92
+  MIRROR_HASH:=dce2cc966b4a9ed5c5204a08cb9d5aaf3b5f747926ec85134f37d8242d389279
 endef
 
 CONFIGURE_ARGS += \
