@@ -1,3 +1,52 @@
+--- a/module.mk
++++ b/module.mk
+@@ -28,13 +28,13 @@ DRV_ONLY		?= 0
+ 
+ 
+ # Flags
+-CXXFLAGS		+= `pkg-config --cflags cups` -Iinclude -Wall -I/opt/local/include
++CXXFLAGS		+= `cups-config --cflags` -Iinclude -Wall
+ DEBUG_CXXFLAGS		+= -DDEBUG  -DDUMP_CACHE
+ OPTIM_CXXFLAGS 		+= -g
+-rastertoqpdl_LDFLAGS	:= $(LDFLAGS) -L/opt/local/lib
+-rastertoqpdl_LIBS	:= `pkg-config --libs cups` -lcupsimage
++rastertoqpdl_LDFLAGS	:= `cups-config --ldflags` $(LDFLAGS)
++rastertoqpdl_LIBS	:= `cups-config --libs` -lcupsimage
+ pstoqpdl_LDFLAGS	:= $(LDFLAGS)
+-pstoqpdl_LIBS		:= `pkg-config --libs cups` -lcupsimage
++pstoqpdl_LIBS		:= `cups-config --libs` -lcupsimage
+ 
+ 
+ # Update compilation flags with defined options
+@@ -56,7 +56,7 @@ endif
+ 
+ 
+ # Get some information
+-CUPSFILTER		:= `pkg-config --variable=cups_serverbin cups`/filter
++CUPSFILTER		?= `pkg-config --variable=cups_serverbin cups`/filter
+ CUPSPPD			?= `pkg-config --variable=cups_datadir cups`/model
+ CUPSDRV			?= `pkg-config --variable=cups_datadir cups`/drv
+ ifeq ($(ARCHI),Darwin)
+@@ -65,7 +65,7 @@ else
+ PSTORASTER		:= pstoraster
+ endif
+ GSTORASTER		:= gstoraster
+-CUPSPROFILE			:= `pkg-config --variable=cups_datadir cups`/profiles
++CUPSPROFILE		?= `pkg-config --variable=cups_datadir cups`/profiles
+ export CUPSFILTER CUPSPPD CUPSDRV
+ 
+ 
+--- a/ppd/Makefile
++++ b/ppd/Makefile
+@@ -25,7 +25,7 @@ TOSHIBA		:= es180s
+ DRIVERSEXT	:= ppd
+ POEXT		:= po
+ PODIR		:= po
+-LANGUAGES 	:= fr pt_BR
++LANGUAGES 	:= 
+ # === MAKE ALL PPD BY DEFAULT ====
+ ifneq ($(DISABLE_JBIG),1)
+ SAMSUNG 	+= clp200 clp300 clp310 clp315 clp310n clp600 clx216x clx2170 \
 --- a/Makefile
 +++ b/Makefile
 @@ -55,10 +55,10 @@
@@ -25,21 +74,6 @@
  
  ARCHI           := $(shell uname -s)
  
---- a/module.mk
-+++ b/module.mk
-@@ -28,10 +28,10 @@ DRV_ONLY		?= 0
- 
- 
- # Flags
--CXXFLAGS		+= `cups-config --cflags` -Iinclude -Wall -I/opt/local/include
-+CXXFLAGS		+= `cups-config --cflags` -Iinclude -Wall
- DEBUG_CXXFLAGS		+= -DDEBUG  -DDUMP_CACHE
- OPTIM_CXXFLAGS 		+= -g
--rastertoqpdl_LDFLAGS	:= `cups-config --ldflags` -L/opt/local/lib
-+rastertoqpdl_LDFLAGS	:= `cups-config --ldflags`
- rastertoqpdl_LIBS	:= `cups-config --libs` -lcupsimage
- pstoqpdl_LDFLAGS	:= `cups-config --ldflags`
- pstoqpdl_LIBS		:= `cups-config --libs` -lcupsimage
 --- a/tools/Makefile
 +++ b/tools/Makefile
 @@ -11,8 +11,8 @@ HEADERS_jbgtopbm:= appliargs.h

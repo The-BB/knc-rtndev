@@ -1,19 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2025 Entware
-
-# XXX switch to git
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=splix
-PKG_VERSION:=2.0.1
+PKG_VERSION:=2.0.2
 PKG_RELEASE:=1
 
-PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=$(PKG_VERSION)
-PKG_SOURCE_URL:=https://github.com/OpenPrinting/splix
-PKG_MIRROR_HASH:=80020aebeaad7339be7f19c8a7972f3c6e4c422356aaa3974011ce860a5c9f59
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
+PKG_SOURCE_URL:=https://codeload.github.com/OpenPrinting/splix/tar.gz/$(PKG_VERSION)?
+PKG_HASH:=6271c35f8ab8d2565962c0a6140aa191226430f7c99cb3355f4d499a8938f068
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-2.0-only
@@ -22,6 +19,7 @@ PKG_LICENSE_FILES:=COPYING
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/nls.mk
 
 define Package/splix
   SECTION:=utils
@@ -38,11 +36,13 @@ define Package/splix/description
 endef
 
 MAKE_VARS += \
-	THREADS=1
+	THREADS=1 \
+	CUPSFILTER=/opt/lib/cups/filter \
+	CUPSPPD=/opt/share/cups/model
 
-define Build/Prepare
-	$(call Build/Prepare/Default)
+define Build/Compile
 	$(CP) $(PKG_BUILD_DIR)/*.ppd $(PKG_BUILD_DIR)/ppd
+	$(call Build/Compile/Default)
 endef
 
 define Package/splix/install
