@@ -5,14 +5,12 @@ Run-time dependency ncurses++ found: NO (tried pkgconfig and cmake)
 
 --- a/src/meson.build
 +++ b/src/meson.build
-@@ -24,8 +24,8 @@ if get_option('enable-nethogs-app').enab
-     ])
-   ]
+@@ -19,7 +19,7 @@ sources = [
+ if get_option('enable-nethogs-app').enabled()
+     app_sources = [files('cui.cpp', 'main.cpp')]
  
--  cursespp_dep = dependency('ncurses++', required: true)
--  curses_dep = dependency('ncurses', required: true)
-+  cursespp_dep = dependency('ncurses++w', required: true)
-+  curses_dep = dependency('ncursesw', required: true)
+-    curses_dep = dependency('ncurses', required: true)
++    curses_dep = dependency('ncursesw', required: true)
  
-   executable('nethogs',
-     [app_sources + sources],
+     executable(
+         'nethogs',

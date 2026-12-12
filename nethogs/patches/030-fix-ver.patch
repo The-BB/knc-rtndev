@@ -6,13 +6,12 @@ nethogs undefined
 
 --- a/meson.build
 +++ b/meson.build
-@@ -5,7 +5,8 @@
- project('nethogs',
-         ['c', 'cpp'],
-         default_options : ['warning_level=3',
--                           'cpp_std=c++14']
-+                           'cpp_std=c++14'],
-+        version: '@VERSION@'
-         )
+@@ -6,7 +6,7 @@ project(
+     'nethogs',
+     ['c', 'cpp'],
+     default_options: ['warning_level=3', 'cpp_std=c++14'],
+-    version: run_command('./determineVersion.sh').stdout().strip(),
++    version: '@VERSION@',
+ )
  
  cc = meson.get_compiler('cpp')
