@@ -5,15 +5,15 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=wireshark
-PKG_VERSION:=4.6.2
+PKG_VERSION:=4.6.9
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
 PKG_SOURCE_URL:= \
-		https://1.eu.dl.wireshark.org/src \
-		http://ftp.uni-kl.de/pub/wireshark/src/all-versions \
-		https://wireshark.org/download/src/all-versions
-PKG_HASH:=e218e3b3899e5d6e35a5fe95eeeabead587ed084cbf5fc330ac827f9a3137de8
+	https://1.eu.dl.wireshark.org/src \
+	http://ftp.uni-kl.de/pub/wireshark/src \
+	https://wireshark.org/download/src/all-versions
+PKG_HASH:=d062d416a1ab3a49975aafe3a671c882dde0562ccd71b078808ceb59d465fc0f
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-2.0-or-later
@@ -65,7 +65,8 @@ define Package/wireshark/install
 	$(CP) $(PKG_INSTALL_DIR)/opt/lib/wireshark/plugins \
 		$(1)/opt/lib/wireshark
 	$(INSTALL_DIR) $(1)/opt/libexec
-	$(CP) $(PKG_INSTALL_DIR)/opt/libexec/wireshark $(1)/opt/libexec
+	$(CP) $(PKG_INSTALL_DIR)/opt/libexec/wireshark \
+		$(1)/opt/libexec
 	$(INSTALL_DIR) $(1)/opt/share
 	$(CP) $(PKG_INSTALL_DIR)/opt/share/wireshark $(1)/opt/share
 endef
