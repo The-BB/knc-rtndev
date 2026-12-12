@@ -5,14 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=fossil
-PKG_VERSION:=2.27
+PKG_VERSION:=2.28
 PKG_RELEASE:=1
 
-PKG_SOURCE:=$(PKG_NAME)-src-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://www.fossil-scm.org/home/tarball/99675884a93c09125dbfbef0ca47959626c81545c132e247e67a08bd12ac7256
-PKG_HASH:=0405a96ba4d286b46fb5c3217d6c13391a2c637da90c51a927ee0c31c58f9064
-
-PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-src-$(PKG_VERSION)
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=version-$(PKG_VERSION)
+PKG_SOURCE_URL:=https://github.com/drhsqlite/fossil-mirror
+PKG_MIRROR_HASH:=f20c69b847dcd667e4ef681f75dc42d8dd454bef3694135bab313f6012ab094c
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=BSD-2-Clause
@@ -35,13 +34,9 @@ define Package/fossil/description
  and Technotes.
 endef
 
-define Build/Prepare
-	$(call Build/Prepare/Default)
-	$(LN) $(PKG_BUILD_DIR)/Makefile.classic $(PKG_BUILD_DIR)/Makefile
-endef
+Build/Configure:=:
 
-define Build/Configure
-endef
+MAKE_FLAGS += -f Makefile.classic
 
 TCL_VERSION:=$(shell grep ^TCL_MAJOR_VERSION ../../packages/lang/tcl/Makefile | cut -d= -f2)
 
