@@ -7,13 +7,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=ghostscript
-PKG_VERSION:=10.05.0
+PKG_VERSION:=10.08.0
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=ghostpdl-$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/ArtifexSoftware/ghostpdl
-PKG_MIRROR_HASH:=606c65c9f159d5bbf2be0ca7d9ff3b49bd567dcfcfc85357d97bb04bb0ef7a17
+PKG_MIRROR_HASH:=b1f70aab0b5e73721a792d38ed43b4d3ce76416126276e09f5bf26b0ebccea1f
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=AGPL-3.0-only
@@ -44,6 +44,8 @@ define Package/ghostscript/description
 endef
 
 GS_AUX_BINARIES:=echogs genarch genconf packps
+
+HOST_CFLAGS += -std=gnu17
 
 HOST_CONFIGURE_ARGS += \
 	--disable-contrib \
@@ -79,10 +81,12 @@ CONFIGURE_ARGS += \
 	CUPSCONFIG=$(STAGING_DIR)/opt/bin/cups-config \
 	PKGCONFIG=$(STAGING_DIR_HOST)/bin/pkg-config
 
-RM_DIRS:=expat freetype jpeg lcms2mt leptonica libpng tesseract tiff zlib
+TARGET_CFLAGS += -std=gnu17
 
 # warning: libarchive.so.20, needed by .../lib/libtesseract.so, not found (try using -rpath or -rpath-link)
-TARGET_LDFLAGS += -larchive
+TARGET_LDFLAGS += -larchive -liconv
+
+RM_DIRS:=expat freetype jpeg lcms2mt leptonica libpng tesseract tiff zlib
 
 define Build/Configure
 	( cd $(PKG_BUILD_DIR) && rm -fr $(RM_DIRS); )
