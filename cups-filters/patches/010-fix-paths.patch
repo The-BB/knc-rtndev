@@ -28,7 +28,7 @@
  
  #ifndef LOG_FILE
 -#define LOG_FILE "/tmp/foomatic-rip"
-+#define LOG_FILE "/opt/tmp/foomatic-rip"
++#define LOG_FILE "/opt/var/log/foomatic-rip"
  #endif
  
  
