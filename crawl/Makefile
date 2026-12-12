@@ -5,12 +5,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=crawl
-PKG_VERSION:=0.33.1
+PKG_VERSION:=0.34.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/crawl/crawl/tar.gz/$(PKG_VERSION)?
-PKG_HASH:=c9b998dc7d3247c3ac68be6ac81fa8c2e743a232a7bbd6b1aff3011478e7e3d9
+PKG_HASH:=a48c03653d349cdd185c750f0ff828cdf043c695a829278a30d2edb29fb82eee
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-2.0-only
@@ -25,7 +25,7 @@ define Package/crawl
   CATEGORY:=Games
   TITLE:=Dungeon Crawl Stone Soup is a role-playing roguelike game
   URL:=https://crawl.develz.org
-  DEPENDS:=+liblua +libncursesw +libsqlite3 +libstdcpp +zlib
+  DEPENDS:=+liblua5.4 +libncursesw +libsqlite3 +libstdcpp +zlib
 endef
 
 define Package/crawl/description
@@ -42,6 +42,7 @@ define Build/Configure
 endef
 
 MAKE_FLAGS += \
+	PKGCONFIG=$(STAGING_DIR_HOST)/bin/pkg-config \
 	prefix=/opt \
 	DESTDIR=$(PKG_INSTALL_DIR) \
 	DATADIR=/opt/share/crawl/ \
