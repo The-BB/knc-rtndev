@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2017-2024 Entware
+# Copyright (C) 2017-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=man-pages
-PKG_VERSION:=6.9.1
+PKG_VERSION:=6.20
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://www.kernel.org/pub/linux/docs/man-pages
-PKG_HASH:=3ae3f8ad97487d2c1b14258231d97d03b4e569b915377f6dd4f6be7141c57ee0
+PKG_HASH:=46f325713f2fd75c8d1f4fa42748153526a44846806d37028fab85cd0143de46
 
 include $(INCLUDE_DIR)/package.mk
 
