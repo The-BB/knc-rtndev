@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2011-2024 Entware
+# Copyright (C) 2011-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
@@ -22,11 +22,11 @@ PKG_INSTALL:=1
 include $(INCLUDE_DIR)/package.mk
 
 define Package/pingu
-	SECTION:=net
-	CATEGORY:=Network
-	TITLE:=policy routing daemon with failover
-	URL:=$(PKG_SOURCE_URL)
-	DEPENDS:=+libev
+  SECTION:=net
+  CATEGORY:=Network
+  TITLE:=policy routing daemon with failover
+  URL:=$(PKG_SOURCE_URL)
+  DEPENDS:=+libev
 endef
 
 define Package/pingu/description
