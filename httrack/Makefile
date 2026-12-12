@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Copyright (C) 2017-2025 Entware
+# Copyright (C) 2017-2026 Entware
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=httrack
-PKG_VERSION:=3.49.6
-PKG_RELEASE:=1
+PKG_VERSION:=3.50.5
+PKG_RELEASE:=2
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=748c35de7858ead963daf1393ad023d75b7820c2
+PKG_SOURCE_VERSION:=$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/xroche/httrack
-PKG_MIRROR_HASH:=810956f91ecf2790368304ef8e3be54e01975eb4b71b55d75d3a9b3934282ea4
+PKG_MIRROR_HASH:=54882818ae3622982b8fc6c861af8ee67b60c296a0e3f9642d64fef16f0f4df9
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-3.0-or-later
@@ -29,7 +29,7 @@ define Package/httrack
   SUBMENU:=File Transfer
   TITLE:=website copier
   URL:=https://www.httrack.com/
-  DEPENDS:=+libopenssl
+  DEPENDS:=+libopenssl +libzstd
 endef
 
 define Package/httrack/description
