@@ -7,13 +7,13 @@ include $(TOPDIR)/rules.mk
 PECL_NAME:=event
 PECL_LONGNAME:=Provides interface to libevent library
 
-PKG_VERSION:=3.1.4
+PKG_VERSION:=3.2.0
 PKG_RELEASE:=1
 
 PKG_NAME:=php8-pecl-$(PECL_NAME)
 PKG_SOURCE:=$(PECL_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://pecl.php.net/get
-PKG_HASH:=5c4caa73bc2dceee31092ff9192139df28e9a80f1147ade0dfe869db2e4ddfd3
+PKG_HASH:=fb3d4e3c9fdc79125274f2b46461492923edec6b489ed7077973f7e65f41dc1c
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/pecl-php8/$(PECL_NAME)-$(PKG_VERSION)
 
