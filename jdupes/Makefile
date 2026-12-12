@@ -5,13 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=jdupes
-PKG_VERSION:=1.31.1
+PKG_VERSION:=1.31.2
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=v$(PKG_VERSION)
 PKG_SOURCE_URL:=https://codeberg.org/jbruchon/jdupes
-PKG_MIRROR_HASH:=c4c1d64255aa45c8b627032499b82fb9f2e9c4d0db3515a5211a81dbad801eab
+PKG_MIRROR_HASH:=2d8d74dea1ad6a8e058bfdb1195fe54a7007c66be6cc56f2b4e9e62d7eefccb1
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=MIT
