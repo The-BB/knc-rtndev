@@ -10,8 +10,6 @@ Subject: add --user-css-dir option
  shellinabox/usercss.h           |   7 +++
  4 files changed, 110 insertions(+), 37 deletions(-)
 
-diff --git a/shellinabox/shellinaboxd.c b/shellinabox/shellinaboxd.c
-index e3583e8..f42551c 100644
 --- a/shellinabox/shellinaboxd.c
 +++ b/shellinabox/shellinaboxd.c
 @@ -823,6 +823,7 @@ static void usage(void) {
@@ -22,7 +20,7 @@ index e3583e8..f42551c 100644
            "  -v, --verbose               enable logging messages\n"
            "      --version               prints version information\n"
            "      --disable-peer-check    disable peer check on a session\n"
-@@ -934,6 +935,7 @@ static void parseArgs(int argc, char * const argv[]) {
+@@ -934,6 +935,7 @@ static void parseArgs(int argc, char * c
        { "unixdomain-only",      1, 0,  0, },
        { "user",                 1, 0, 'u' },
        { "user-css",             1, 0,  0  },
@@ -30,24 +28,22 @@ index e3583e8..f42551c 100644
        { "verbose",              0, 0, 'v' },
        { "version",              0, 0,  0  },
        { "disable-peer-check",   0, 0,  0  },
-@@ -1235,6 +1237,12 @@ static void parseArgs(int argc, char * const argv[]) {
-               "and labels!");
+@@ -1236,6 +1238,12 @@ static void parseArgs(int argc, char * c
        }
        parseUserCSS(&userCSSList, optarg);
-+    } else if (!idx--) {
+     } else if (!idx--) {
 +      // User CSS directory
 +      if (!optarg || !*optarg) {
 +        fatal("[config] Option --user-css-dir expects a style sheet directory!");
 +      }
 +      readUserCSSDir(&userCSSList, optarg);
-     } else if (!idx--) {
++    } else if (!idx--) {
        // Verbose
        if (!logIsDefault() && (!logIsInfo() || logIsDebug())) {
-diff --git a/shellinabox/shellinaboxd.man.in b/shellinabox/shellinaboxd.man.in
-index 1ced884..10fa801 100644
+          fatal("[config] Option --verbose is mutually exclusive with --debug and --quiet!");
 --- a/shellinabox/shellinaboxd.man.in
 +++ b/shellinabox/shellinaboxd.man.in
-@@ -580,6 +580,20 @@ only takes effect the very first time the user visits the terminal
+@@ -580,6 +580,20 @@ only takes effect the very first time th
  emulator in his browser. On all subsequent visits, the user's
  preferences take precedence.
  .TP
@@ -68,8 +64,6 @@ index 1ced884..10fa801 100644
  \fB-v\fP\ |\ \fB--verbose\fP
  Enables logging of
  .IR Apache -style
-diff --git a/shellinabox/usercss.c b/shellinabox/usercss.c
-index 890e512..2fb08c8 100644
 --- a/shellinabox/usercss.c
 +++ b/shellinabox/usercss.c
 @@ -45,6 +45,7 @@
@@ -88,7 +82,7 @@ index 890e512..2fb08c8 100644
  static struct HashMap *defines;
  
  static void definesDestructor(void *arg ATTR_UNUSED, char *key,
-@@ -106,17 +108,45 @@ static void readStylesheet(struct UserCSS *userCSS, const char *filename,
+@@ -106,17 +108,45 @@ static void readStylesheet(struct UserCS
    }
  }
  
@@ -139,7 +133,7 @@ index 890e512..2fb08c8 100644
      check(userCSS->label                  = malloc(6*(colon - arg) + 1));
      for (const char *src = arg, *dst = userCSS->label;;) {
        if (src == colon) {
-@@ -141,6 +171,7 @@ void initUserCSS(struct UserCSS *userCSS, const char *arg) {
+@@ -141,6 +171,7 @@ void initUserCSS(struct UserCSS *userCSS
        }
      }
  
@@ -147,7 +141,7 @@ index 890e512..2fb08c8 100644
      int filenameLen                       = strcspn(colon + 1, ",;");
      char *filename;
      check(filename                        = malloc(filenameLen + 1));
-@@ -152,10 +183,10 @@ void initUserCSS(struct UserCSS *userCSS, const char *arg) {
+@@ -152,10 +183,10 @@ void initUserCSS(struct UserCSS *userCSS
          userCSS->isActivated              = 0;
          break;
        case '+':
@@ -160,7 +154,7 @@ index 890e512..2fb08c8 100644
          userCSS->isActivated              = 1;
          break;
        default:
-@@ -166,43 +197,56 @@ void initUserCSS(struct UserCSS *userCSS, const char *arg) {
+@@ -166,43 +197,56 @@ void initUserCSS(struct UserCSS *userCSS
      readStylesheet(userCSS, filename + 1, (char **)&userCSS->style,
                     &userCSS->styleLen);
      free(filename);
@@ -247,8 +241,6 @@ index 890e512..2fb08c8 100644
  }
  
  void destroyUserCSS(struct UserCSS *userCSS) {
-diff --git a/shellinabox/usercss.h b/shellinabox/usercss.h
-index 73019eb..8cf3bd4 100644
 --- a/shellinabox/usercss.h
 +++ b/shellinabox/usercss.h
 @@ -55,9 +55,16 @@ struct UserCSS {
