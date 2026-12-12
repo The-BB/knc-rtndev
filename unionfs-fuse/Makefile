@@ -5,13 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=unionfs-fuse
-PKG_VERSION:=3.7
+PKG_VERSION:=3.8
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=v$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/rpodgorny/unionfs-fuse
-PKG_MIRROR_HASH:=0ab353b59c90450341dd1111d92bb175368ce10ae1c3a122096da289bf963dc7
+PKG_MIRROR_HASH:=66652e64e766a786b73264fb35cdf33ee9f08bc0d01bb5587c0a0deda7fa04ee
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=BSD-3-Clause
