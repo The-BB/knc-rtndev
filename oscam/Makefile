@@ -29,8 +29,8 @@ define Package/oscam
 endef
 
 define Package/oscam/description
- OSCam is an Open Source Conditional Access Module software, based on the very
- good MpCS version 0.9d.
+ OSCam is an Open Source Conditional Access Module software, based
+ on the very good MpCS version 0.9d.
 endef
 
 define Package/oscam/conffiles
