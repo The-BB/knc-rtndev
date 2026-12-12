@@ -113,20 +113,9 @@
  		return urbackupsrv_cmd;
  	}
  	else
---- a/sqlite/shell.c
-+++ b/sqlite/shell.c
-@@ -22389,7 +22389,7 @@ static void newTempFile(ShellState *p, c
- #ifdef _WIN32
-       zTemp = "\\tmp";
- #else
--      zTemp = "/tmp";
-+      zTemp = "/opt/tmp";
- #endif
-     }
-     p->zTempFile = sqlite3_mprintf("%s/temp%llx.%s", zTemp, r, zSuffix);
 --- a/sqlite/sqlite3.c
 +++ b/sqlite/sqlite3.c
-@@ -43488,6 +43488,7 @@ static int fillInUnixFile(
+@@ -46400,6 +46400,7 @@ static int fillInUnixFile(
  static const char *azTempDirs[] = {
    0,
    0,
@@ -136,16 +125,16 @@
    "/tmp",
 --- a/urbackupserver/cmdline_preprocessor.cpp
 +++ b/urbackupserver/cmdline_preprocessor.cpp
-@@ -171,7 +171,7 @@ void read_config_file(std::string fn, st
+@@ -183,7 +183,7 @@ void read_config_file(std::string fn, st
+ 		{
+ 			if(val[0]!='/')
  			{
- 				if(val[0]!='/')
- 				{
--					val = "/var/log/"+val;
-+					val = "/opt/var/log/"+val;
- 				}
- 				real_args.push_back("--logfile");
- 				real_args.push_back(val);
-@@ -459,7 +459,7 @@ int action_run(std::vector<std::string>
+-				val = "/var/log/"+val;
++				val = "/opt/var/log/"+val;
+ 			}
+ 			real_args.push_back("--logfile");
+ 			real_args.push_back(val);
+@@ -377,7 +377,7 @@ int action_run(std::vector<std::string>
  
  	TCLAP::ValueArg<std::string> logfile_arg("l", "logfile",
  		"Specifies the log file name",
@@ -154,7 +143,7 @@
  
  	std::vector<std::string> loglevels;
  	loglevels.push_back("debug");
-@@ -482,7 +482,7 @@ int action_run(std::vector<std::string>
+@@ -400,7 +400,7 @@ int action_run(std::vector<std::string>
  
  	TCLAP::ValueArg<std::string> pidfile_arg("w", "pidfile",
  		"Save pid of daemon in file",
@@ -163,7 +152,7 @@
  
  	TCLAP::MultiArg<std::string> broadcast_interface_arg("b", "broadcast-interface",
  		"Network interface from which to send broadcasts", false, "network interface name", cmd);
-@@ -938,7 +938,7 @@ int action_mount_vhd(std::vector<std::st
+@@ -860,7 +860,7 @@ int action_mount_vhd(std::vector<std::st
  
  	TCLAP::ValueArg<std::string> logfile_arg("l", "logfile",
  		"Specifies the log file name for the background VHD-reading process",
@@ -172,7 +161,7 @@
  
  	TCLAP::SwitchArg guestmount_arg("g", "guestmount", 
  		"Use libguestfs guestmount to mount the file system", cmd, false);
-@@ -967,7 +967,7 @@ int action_mount_vhd(std::vector<std::st
+@@ -889,7 +889,7 @@ int action_mount_vhd(std::vector<std::st
  		char *tmpdir=getenv("TMPDIR");
  		std::string stmpdir;
  		if(tmpdir==NULL )
@@ -183,7 +172,7 @@
  
 --- a/urbackupserver/dllmain.cpp
 +++ b/urbackupserver/dllmain.cpp
-@@ -705,7 +705,7 @@ DLLEXPORT void LoadActions(IServer* pSer
+@@ -761,7 +761,7 @@ DLLEXPORT void LoadActions(IServer* pSer
  		
  	if( FileExists("urbackup/backupfolder")
  #ifndef _WIN32
@@ -192,7 +181,7 @@
  #endif
  		)
  	{
-@@ -718,7 +718,7 @@ DLLEXPORT void LoadActions(IServer* pSer
+@@ -774,7 +774,7 @@ DLLEXPORT void LoadActions(IServer* pSer
  #ifndef _WIN32
  			if (bf.empty())
  			{
