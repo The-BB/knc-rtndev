@@ -5,13 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=rutorrent
-PKG_VERSION:=5.2.10
+PKG_VERSION:=5.3.18
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=v$(PKG_VERSION)
 PKG_SOURCE_URL:=https://github.com/Novik/ruTorrent
-PKG_MIRROR_HASH:=28fab85071ad69f94f525bd8f2d0898f4fd0c343582ca047eaf2581d032a9d37
+PKG_MIRROR_HASH:=3f86f9648d8be4b30b80139e59d58b25054eb8e77db93886f301b9e614322ec4
 
 PKG_MAINTAINER:=Entware team, https://entware.net
 PKG_LICENSE:=GPL-3.0-or-later
@@ -43,9 +43,11 @@ _getdir \
 history \
 httprpc \
 ipad \
+log_history \
 loginmgr \
 lookat \
 mediainfo \
+mobile \
 _noty \
 _noty2 \
 ratio \
@@ -62,6 +64,7 @@ spectrogram \
 _task \
 theme \
 throttle \
+trackerstatus \
 tracklabels \
 trafic \
 unpack \
