@@ -2,8 +2,6 @@
 #
 # Copyright (C) 2011-2025 Entware
 
-# The newer version requires host compilation with their own deps
-
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libmtp
