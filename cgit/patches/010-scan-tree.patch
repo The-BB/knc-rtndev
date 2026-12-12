@@ -12,11 +12,9 @@ new parameter, and marking it unused.
  scan-tree.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/scan-tree.c b/scan-tree.c
-index 84da86e..8858b74 100644
 --- a/scan-tree.c
 +++ b/scan-tree.c
-@@ -54,7 +54,8 @@ static void scan_tree_repo_config(const char *name, const char *value)
+@@ -54,7 +54,8 @@ static void scan_tree_repo_config(const
  	config_fn(repo, name, value);
  }
  
@@ -26,6 +24,3 @@ index 84da86e..8858b74 100644
  {
  	const char *name;
  
--- 
-cgit v1.2.3-59-g8ed1b
-
