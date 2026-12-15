@@ -1,0 +1,22 @@
+In file included from ./lib/getopt.h:90,
+                 from src/utils/indxbib/indxbib.cpp:32:
+./src/include/config.h:1506:25: error: declaration of 'int rpl_getopt(int, char* const*, const char*)' has a different exception specifier
+ 1506 | #define __GETOPT_PREFIX rpl_
+      |                         ^~~~
+./src/include/config.h:1506:25: note: from previous declaration 'int rpl_getopt(int, char* const*, const char*) noexcept'
+ 1506 | #define __GETOPT_PREFIX rpl_
+      |                         ^~~~
+
+---
+
+--- a/lib/getopt-pfx-core.h
++++ b/lib/getopt-pfx-core.h
+@@ -37,7 +37,7 @@
+ # if defined _AIX || defined __hpux || defined __sun || defined __QNX__
+ #  include <stdio.h>
+ # endif
+-# if defined MUSL_LIBC || (defined __FreeBSD__ || defined __DragonFly__) || defined __NetBSD__ || defined __OpenBSD__ || (defined __APPLE__ && defined __MACH__) || defined _AIX || defined __sun || defined __minix || defined __HAIKU__
++# if (!defined __GLIBC__ && defined __linux__) || (defined __FreeBSD__ || defined __DragonFly__) || defined __NetBSD__ || defined __OpenBSD__ || (defined __APPLE__ && defined __MACH__) || defined _AIX || defined __sun || defined __minix || defined __HAIKU__
+ #  include <unistd.h>
+ # endif
+ 
