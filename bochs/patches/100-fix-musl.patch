@@ -7,9 +7,9 @@ keymap.cc:133:28: error: 'basename' was not declared in this scope; did you mean
 
 --- a/bochs/gui/keymap.cc
 +++ b/bochs/gui/keymap.cc
-@@ -30,6 +30,10 @@
- #include "gui.h"
- #include "keymap.h"
+@@ -34,6 +34,10 @@
+ #include <libgen.h>
+ #endif
  
 +#if !defined(__GLIBC__)
 +#include <libgen.h> /* basename musl */
