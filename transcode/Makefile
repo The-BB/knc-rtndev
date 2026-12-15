@@ -49,6 +49,8 @@ CONFIGURE_ARGS += \
 	--disable-libjpeg \
 	--without-x
 
+TARGET_CFLAGS += $(if $(CONFIG_USE_MUSL),-D_GNU_SOURCE)
+
 define Package/transcode/install
 	$(INSTALL_DIR) $(1)/opt/bin
 	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/opt/bin/* $(1)/opt/bin/
