@@ -1,0 +1,38 @@
+../util/mmap-alloc.c: In function 'mmap_activate':
+../util/mmap-alloc.c:205:26: error: 'MAP_SYNC' undeclared (first use in this function); did you mean 'MS_SYNC'?
+  205 |         map_sync_flags = MAP_SYNC | MAP_SHARED_VALIDATE;
+      |                          ^~~~~~~~
+      |                          MS_SYNC
+../util/mmap-alloc.c:205:26: note: each undeclared identifier is reported only once for each function it appears in
+
+---
+
+--- a/util/mmap-alloc.c
++++ b/util/mmap-alloc.c
+@@ -10,12 +10,6 @@
+  * later.  See the COPYING file in the top-level directory.
+  */
+ 
+-#ifdef CONFIG_LINUX
+-#include <linux/mman.h>
+-#else  /* !CONFIG_LINUX */
+-#define MAP_SYNC              0x0
+-#define MAP_SHARED_VALIDATE   0x0
+-#endif /* CONFIG_LINUX */
+ 
+ #include "qemu/osdep.h"
+ #include "qemu/mmap-alloc.h"
+@@ -25,6 +19,13 @@
+ 
+ #define HUGETLBFS_MAGIC       0x958458f6
+ 
++//#if defined CONFIG_LINUX
++//#include <linux/mman.h>
++//#else  /* !CONFIG_LINUX */
++#define MAP_SYNC              0x0
++#define MAP_SHARED_VALIDATE   0x0
++//#endif /* CONFIG_LINUX */
++
+ #ifdef CONFIG_LINUX
+ #include <sys/vfs.h>
+ #include <linux/magic.h>
