@@ -28,7 +28,7 @@ define Package/accel-ppp
   SUBMENU:=VPN
   TITLE:=VPN server
   URL:=https://www.accel-ppp.io/
-  DEPENDS:=+libopenssl +libpcre2 +USE_MUSL:libucontext
+  DEPENDS:=+libatomic +libopenssl +libpcre2 +USE_MUSL:libucontext
 endef
 
 define Package/accel-ppp/description
